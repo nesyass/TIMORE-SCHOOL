@@ -1,0 +1,177 @@
+Ã¯Â»Â¿@font-face {
+    font-family:Timore;
+    src:url("../../admin/fonts/dm-sans.woff2") format("woff2");
+    font-weight:100 1000;
+    font-display:swap;
+}
+body.academy {
+    --ink:#071a2c;
+    --gold:#ffc53c;
+    --paper:rgb(var(--site-card));
+    --line:rgb(var(--site-border));
+    --sub:rgb(var(--site-muted));
+    --display:"Barlow Condensed",Timore,sans-serif;
+    --site-bg:8 19 32;
+    --site-card:16 33 51;
+    --site-surface:11 26 42;
+    --site-input:11 25 40;
+    --site-border:49 68 87;
+    font-family:Timore,Inter,sans-serif;
+    background-color:rgb(var(--site-bg));
+    color:var(--site-text);
+}
+html[data-theme=light] body.academy {
+    --site-bg:246 248 250;
+    --site-card:255 255 255;
+    --site-surface:236 242 244;
+    --site-input:251 252 253;
+    --site-border:208 218 226;
+}
+.academy :is(.font-display,h1,h2) { font-family:var(--display); }
+.academy header { box-shadow:0 6px 32px #021c3010; }
+.academy .site-button--primary {
+    color:var(--ink); background:linear-gradient(110deg,#ffcf55,#ffb71d);
+    border:1px solid #f3b32d; font-weight:750; border-radius:10px;
+}
+.academy .site-button--primary:hover { background:#ffda71; box-shadow:0 5px 18px #f6b92635; }
+.academy :is(a,button):focus-visible { outline:3px solid var(--site-accent-text); outline-offset:4px; }
+.academy-home #beranda {
+    background:radial-gradient(ellipse at 15% 0%,#1b988b1c,transparent 52%),var(--paper);
+}
+.academy .match-copy { position:relative; }
+.pitch-lines {
+    position:absolute; inset:0; z-index:-1; opacity:.075; pointer-events:none;
+    background:radial-gradient(circle at 3% 90%,transparent 134px,currentColor 135px 137px,transparent 138px),
+        linear-gradient(90deg,transparent 2.9%,currentColor 3%,transparent 3.12%),
+        linear-gradient(transparent 89.8%,currentColor 90%,transparent 90.25%);
+}
+.academy .match-photo { background:#0b3c46 url(../pitch.svg) center / cover; }
+.academy .match-photo::before { content:none; }
+.match-photo img[hidden] { display:none; }
+.academy .match-copy h1 { letter-spacing:-.018em; line-height:1.015; }
+.academy .match-kicker { font-weight:800; }
+.academy .match-stats {
+    max-width:none; background:linear-gradient(112deg,#07192f 15%,#113448 62%,#10514e);
+    padding:22px max(12px,calc((100% - 1220px)/2));
+}
+.academy .match-stats a { color:#f0f6fa; letter-spacing:.015em; min-height:44px; }
+.academy .match-stats a+a { border-color:#ffffff33; }
+.academy .match-stats strong { color:var(--gold); font-size:42px; }
+.academy-home :is(.training-slot,.cup-ticket,.award-story) { box-shadow:0 6px 24px #001e3409; }
+.academy-home .training-slot { border-left:4px solid var(--gold); }
+.academy-home .training-slot img { border-radius:8px 8px 22px 8px; }
+.academy-home .cup-ticket > div:first-child { clip-path:polygon(0 0,100% 0,100% 92%,0 100%); border:0; }
+.academy-home .cup-ticket > div:last-child > a { border-radius:9px; }
+.academy-home .cup-ticket > div:last-child > div { border-bottom:1px dashed var(--line); padding-bottom:18px; }
+.academy-home .coach-profile > img { box-shadow:-4px 4px var(--gold),0 12px 24px #02192719; }
+.academy-home .award-story h3 { text-wrap:balance; }
+.academy-home :is(.training-slot,.cup-ticket,.award-story,.coach-profile) { min-width:0; overflow-wrap:anywhere; }
+.academy-login,.academy-join main {
+    background-image:radial-gradient(ellipse at 0 10%,#159e9221,transparent 50%),radial-gradient(ellipse at 100% 90%,#f5ae2421,transparent 50%);
+}
+.academy-login header { box-shadow:none; }
+.access-sheet,.join-panel,.join-intro {
+    border-radius:24px; background:var(--paper); border:1px solid var(--line);
+    box-shadow:0 24px 70px #00172e12; min-width:0;
+}
+.access-sheet { display:grid; grid-template-columns:46% 54%; width:min(100%,920px); overflow:hidden; }
+.access-art,.join-intro {
+    color:#fff; background:linear-gradient(145deg,#0b263e,#105554 55%,#071b32);
+    position:relative; overflow:hidden;
+}
+.access-art { display:flex; flex-direction:column; justify-content:center; gap:22px; padding-bottom:44px; }
+.access-art strong {
+    font:800 clamp(40px,4vw,56px)/.95 var(--display); padding-left:11%; text-transform:uppercase;
+    border-left:7px solid var(--gold);
+}
+.access-art img,.join-intro img { width:100%; display:block; height:auto; }
+.access-panel { min-width:0; padding:clamp(32px,5vw,64px); align-self:center; }
+.access-title { margin-bottom:28px; }
+.access-title h2,.join-intro h1 { font:800 clamp(36px,4vw,48px)/1.05 var(--display); text-transform:uppercase; text-wrap:balance; }
+.access-title p { margin-top:10px; color:var(--sub); font-size:15px; }
+.academy form :is(input,textarea,select) {
+    min-width:0; min-height:48px; border-radius:10px; font-size:16px;
+    border:1px solid var(--line); background:rgb(var(--site-input)); color:var(--site-text);
+    transition:border-color .18s,box-shadow .18s;
+}
+.academy form :is(input,textarea,select):focus {
+    outline:0; border-color:var(--site-accent-text); box-shadow:0 0 0 3px #f6b92633;
+}
+.academy form :is(input,textarea,select)[aria-invalid=true] { border-color:#da5252; }
+.academy form label { font-size:13px; font-weight:650; text-transform:none; letter-spacing:.005em; color:var(--site-text); }
+.academy form button[type=submit] { min-height:50px; font-size:16px; }
+#daftar-online { padding-block:clamp(22px,4vw,60px); }
+.join-wrap { max-width:1140px; margin:auto; }
+.join-layout { display:grid; grid-template-columns:minmax(280px,1fr) minmax(0,2fr); gap:32px; align-items:start; }
+.join-intro { position:sticky; top:104px; }
+.join-intro img { max-height:220px; object-fit:cover; }
+.join-intro > div { padding:26px; }
+.join-intro p { color:#e2eff2; font-size:15px; line-height:1.55; margin-top:18px; }
+.join-intro .join-guidance { color:var(--gold); font-weight:700; margin-top:10px; }
+.join-panel { padding:clamp(20px,3vw,40px); }
+#registrationForm { counter-reset:group; }
+#registrationForm :is(h2,legend) { font:750 20px/1.3 Timore,sans-serif; padding-right:12px; }
+#registrationForm :is(h2,legend)::before {
+    counter-increment:group; content:counter(group,decimal-leading-zero); display:inline-block;
+    margin-right:10px; color:var(--site-accent-text); font-weight:800; font-size:15px; vertical-align:2px;
+}
+#registrationForm fieldset { min-width:0; margin-top:32px; padding-top:20px; }
+#registrationForm div { min-width:0; }
+#registrationForm label { font-size:12px; }
+#registrationForm input[type=file] { border-style:dashed; padding:8px; max-width:100%; font-size:14px; }
+#registrationForm input::file-selector-button {
+    border:0; border-radius:6px; padding:8px 12px; margin-right:10px; cursor:pointer;
+    color:var(--site-text); background:rgb(var(--site-border)/.6); font-weight:650;
+}
+#registrationForm input::file-selector-button:hover { background:var(--gold); color:var(--ink); }
+#registrationForm :is(small,p) { line-height:1.55; font-size:13px; }
+@media(max-width:900px),(max-height:690px) {
+    .join-intro { position:relative; top:auto; }
+}
+@media(max-width:900px) {
+    .join-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+    .join-intro img { position:absolute; right:-60px; top:-15px; width:260px; opacity:.16; }
+    .join-intro > div { position:relative; padding:22px; }
+    .join-intro p { font-size:14px; margin-top:9px; }
+}
+@media(max-width:767px) {
+    .academy .match-stats strong { font-size:30px; }
+    .academy .match-stats a { font-size:12px; }
+    .access-sheet { grid-template-columns:1fr; max-width:450px; }
+    .access-art { height:120px; padding:0; }
+    .access-art img { height:100%; object-fit:cover; }
+    .access-art strong { display:none; }
+    .access-panel { padding:26px 22px; }
+    .academy-login main { padding-block:22px; }
+    .join-panel { padding:20px 16px; }
+    #registrationForm :is(h2,legend) { font-size:18px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+    @keyframes sheet-in { from { opacity:0; transform:translateY(14px); } }
+    @keyframes tactic-in { from { transform:scale(1.14) rotate(-4deg); } }
+    .access-sheet,.join-panel,.join-intro,.academy header { animation:sheet-in .5s ease-out; }
+    .access-art img,.join-intro img { animation:tactic-in 1.2s ease-out; }
+    .academy .site-button { transition:transform .2s,box-shadow .2s,background .2s; }
+    .academy .site-button:hover { transform:translateY(-2px); }
+    .academy .site-button:active { transform:translateY(0); }
+    .academy-login header { animation:none; }
+}
+@media(max-width:480px) {
+    .academy form input[type=file] { text-overflow:ellipsis; }
+    .academy .match-links { gap:12px; }
+    .academy .match-links a { font-size:13px; }
+}
+/* Translucent enrollment surfaces */
+.academy-join main {
+    background-image:radial-gradient(ellipse at 0 6%,#19ac9a32,transparent 54%),
+        radial-gradient(ellipse at 96% 84%,#f7b43135,transparent 62%),
+        repeating-linear-gradient(135deg,transparent 0 42px,#dba63412 42px 43px);
+}
+.academy-join .join-panel {
+    background:rgb(var(--site-card)/.83);
+    border:1px solid rgb(var(--site-text-emphasis)/.15);
+    box-shadow:inset 0 1px #ffffff36,0 18px 55px #041a3612;
+    backdrop-filter:blur(18px) saturate(125%);
+}
+.academy-join .join-intro { box-shadow:inset 0 1px #ffffff40,0 16px 48px #041a3621; }
+.academy-join #registrationForm h2 { margin-top:0; }
